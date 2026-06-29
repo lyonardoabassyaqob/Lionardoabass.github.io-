@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leonardo Abbas Yaqoub | Cyber Security</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Share+Tech+Mono&display=swap');
+
+  :root{
+    --bg:#050a0f; --accent:#00ffc8; --danger:#ff3b5c;
+    --text:#d4f7ec; --dim:#6f9b91; --border:#123028;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif;min-height:100vh;}
+
+  #login{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 30%,#0e1f1a 0%,var(--bg) 70%);}
+  .box{width:min(90vw,400px);background:rgba(11,20,28,.85);border:1px solid #0a7d63;
+    border-radius:6px;padding:32px 28px;box-shadow:0 0 30px rgba(0,255,200,.08);}
+  .box h1{text-align:center;font-size:1rem;margin-bottom:24px;}
+  .box label{display:block;font-size:.8rem;color:var(--dim);margin-bottom:6px;font-family:'Share Tech Mono',monospace;}
+  .box input{width:100%;background:#03080a;border:1px solid var(--border);color:var(--accent);
+    font-family:'Share Tech Mono',monospace;padding:10px;border-radius:3px;margin-bottom:16px;outline:none;}
+  .box input:focus{border-color:var(--accent);}
+  .box button{width:100%;padding:12px;background:var(--accent);color:#03100c;border:none;
+    border-radius:3px;font-weight:700;letter-spacing:.1em;cursor:pointer;}
+  .box button:hover{background:#7dffe4;}
+  .msg{margin-top:14px;text-align:center;font-size:.85rem;min-height:1.2em;font-family:'Share Tech Mono',monospace;}
+  .msg.error{color:var(--danger);}
+  .msg.ok{color:var(--accent);}
+
+  #site{display:none;}
+  header{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:40px 20px;}
+  .name{font-family:'Share Tech Mono',monospace;font-size:clamp(2rem,8vw,5rem);letter-spacing:.1em;
+    color:var(--accent);text-shadow:0 0 18px rgba(0,255,200,.5);direction:ltr;}
+  .sub{margin-top:12px;color:var(--dim);font-size:.95rem;}
+  .welcome{max-width:760px;margin:40px auto 0;border:1px solid var(--border);border-radius:6px;
+    padding:22px 26px;background:rgba(11,20,28,.6);}
+  .welcome p{line-height:1.8;margin-bottom:12px;}
+  .welcome p.en{direction:ltr;text-align:left;font-family:'Share Tech Mono',monospace;font-size:.9rem;color:var(--accent);}
+
+  section{max-width:860px;margin:0 auto;padding:50px 24px;border-top:1px solid var(--border);}
+  .label{font-family:'Share Tech Mono',monospace;color:var(--accent);font-size:.75rem;letter-spacing:.2em;margin-bottom:16px;}
+  .bio{display:grid;gap:20px;}
+  @media(min-width:740px){.bio{grid-template-columns:1fr 1fr;}}
+  .bio div{background:rgba(11,20,28,.55);border:1px solid var(--border);border-radius:6px;padding:20px 22px;}
+  .bio h3{color:var(--accent);margin-bottom:10px;font-size:.95rem;}
+  .bio .en{direction:ltr;text-align:left;}
+
+  footer{text-align:center;padding:30px 20px 50px;color:var(--dim);font-family:'Share Tech Mono',monospace;font-size:.7rem;}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="box">
+    <h1>تسجيل الدخول — غرفة العمليات</h1>
+    <label>اسم المستخدم</label>
+    <input id="u">
+    <label>كلمة المرور</label>
+    <input id="p" type="password">
+    <button onclick="login()">دخول</button>
+    <div class="msg" id="msg"></div>
+  </div>
+</div>
+
+<div id="site">
+  <header>
+    <div class="name">LEONARDO ABBAS YAQOUB</div>
+    <div class="sub">CYBER SECURITY OPERATIONS ROOM // غرفة عمليات الأمن السيبراني</div>
+    <div class="welcome">
+      <p>أهلاً وسهلاً بكم في موقع المهندس أيمن عماد، هذه هيَّ غرفة عمليات هندسة الأمن السيبراني للمهندس أيمن عماد، هنا سيتم عرض جميع مشاريعه الخاصة.</p>
+      <p class="en">Welcome to the website of Engineer Ayman Imad. This is the Cyber Security Engineering Operations Room of Engineer Ayman Imad — here, all of his personal projects will be showcased.</p>
+    </div>
+  </header>
+
+  <section>
+    <div class="label">PROFILE // السيرة الذاتية</div>
+    <div class="bio">
+      <div>
+        <h3>السيرة الذاتية</h3>
+        <p>أنا أيمن عماد محسن محمد، طالب هندسة أمن سيبراني، المرحلة الأولى، في جامعة المعقل.</p>
+      </div>
+      <div class="en">
+        <h3>Biography</h3>
+        <p>I am Ayman Imad Mohsen Mohammed, a first-year Cyber Security Engineering student at Al-Maaqal University.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>© OPERATIONS ROOM — AYMAN IMAD</footer>
+</div>
+
+<script>
+  const USER = "ليوناردو عباس يعقوب";
+  const PASS = "20072007";
+
+  function login(){
+    const ok = document.getElementById('u').value.trim() === USER &&
+               document.getElementById('p').value.trim() === PASS;
+    const msg = document.getElementById('msg');
+    if(ok){
+      msg.className = 'msg ok';
+      msg.textContent = 'تم التحقق بنجاح / Access granted';
+      setTimeout(()=>{
+        document.getElementById('login').style.display = 'none';
+        document.getElementById('site').style.display = 'block';
+      }, 500);
+    } else {
+      msg.className = 'msg error';
+      msg.textContent = 'عذراً كلمة المرور خاطئة / Incorrect password';
+    }
+  }
+  document.getElementById('p').addEventListener('keydown', e => { if(e.key === 'Enter') login(); });
+</script>
+
+</body>
+</html>
